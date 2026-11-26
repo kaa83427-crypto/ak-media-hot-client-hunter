@@ -117,6 +117,8 @@ default_team = {
     "Somnath Pardhi": {"leads": 0, "weekly_leads": 0, "today_leads": 0, "streak": 1},
     "Samadhan Tidke": {"leads": 0, "weekly_leads": 0, "today_leads": 0, "streak": 1},
     "Santosh Gaikwad": {"leads": 0, "weekly_leads": 0, "today_leads": 0, "streak": 1},
+    "Akshay Jadhav": {"leads": 0, "weekly_leads": 0, "today_leads": 0, "streak": 0},
+    "Vaibhav Jadhav": {"leads": 0, "weekly_leads": 0, "today_leads": 0, "streak": 0},
 }
 
 for member, stats in default_team.items():
@@ -183,6 +185,16 @@ USERS_DB = {
         "pass": "akmedia123",
         "role": "Sales Representative",
         "name": "Santosh Gaikwad",
+    },
+    "AJ123": {
+        "pass": "akmedia123",
+        "role": "Sales Representative",
+        "name": "Akshay Jadhav",
+    },
+    "VJ123": {
+        "pass": "akmedia123",
+        "role": "Sales Representative",
+        "name": "Vaibhav Jadhav",
     },
 }
 
