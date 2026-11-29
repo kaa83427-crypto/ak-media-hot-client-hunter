@@ -1292,7 +1292,7 @@ elif st.session_state["selected_page"] == "Audit Report View":
 
 # ==================== FORMAL FOOTER ====================
 st.markdown(
-    """
+
     <div style="background-color: #0b0b0b; padding: 25px; border-top: 2px solid #D4AF37; margin-top: 50px; border-radius: 8px; font-family: sans-serif; color: #FFFFFF;">
         <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px;">
             <div style="flex: 1; min-width: 250px;">
