@@ -1320,3 +1320,7 @@ st.markdown(
             © 2026 <b>THE AK MEDIA</b>. All Rights Reserved.
         </div>
     </div>
+</div>
+    """,
+    unsafe_allow_html=True,
+)
