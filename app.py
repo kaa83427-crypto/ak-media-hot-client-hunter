@@ -1317,7 +1317,7 @@ st.markdown(
         </div>
         <hr style="border-color: #222; margin: 15px 0 10px 0;">
         <div style="text-align: center; font-size: 12px; color: #D4AF37;">
-            © 2026 <b>THE AK MEDIA</b>. All Rights Reserved.
+            ("© 2026 <b>THE AK MEDIA</b>. All Rights Reserved.")
         </div>
     </div>
 </div>
