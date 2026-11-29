@@ -1303,7 +1303,7 @@ st.markdown(
                 </p>
             </div>
             <div style="flex: 1; min-width: 250px;">
-                <h4 style="color: #D4AF37; margin-top: 0;">📞 संपर्क आणि पत्ता</h4>
+                <h4 style="color: #D4AF37; margin-top: 0;"> ("📞 संपर्क आणि पत्ता")</h4>
                 <p style="font-size: 13px; line-height: 1.6; color: #E0E0E0;">
                     <b>फोन:</b> +91 9172082052<br>
                     <b>ईमेल:</b> the.ak.media56@gmail.com<br>
