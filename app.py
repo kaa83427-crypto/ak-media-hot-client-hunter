@@ -1261,7 +1261,7 @@ elif st.session_state["selected_page"] == "Lead Hunter Dashboard":
 import streamlit.components.v1 as components
 
 # ==================== PAGE 2: DEDICATED PRINT-READY AUDIT REPORT SCREEN ====================
-elif st.session_state["selected_page"] == "Audit Report View":
+  (elif st.session_state["selected_page"] == "Audit Report View":
     if st.session_state["active_audit_lead"] is None:
         st.warning("⚠️ कोणतीही लीड निवडलेली नाही. कृपया डॅशबोर्डवर जाऊन कोणत्याही क्लायंटच्या समोर दिलेल्या **'Open Print-Ready Report'** बटणावर क्लिक करा.")
         if st.button("⬅️ Back to Dashboard"):
@@ -1364,6 +1364,7 @@ elif st.session_state["selected_page"] == "Audit Report View":
         st.markdown(printable_report_html, unsafe_allow_html=True)
         st.markdown("<br>", unsafe_allow_html=True)
         st.info("💡 **प्रिन्ट कशी काढाल किंवा पीडीएफ कशी सेव्ह कराल?**\nलॅपटॉपवर असताना फक्त **`Ctrl + P`** दाबा आणि प्रिन्टरच्या जागी **'Save as PDF'** निवडा!")
+        )
 
 # ==================== FORMAL FOOTER ====================
 st.markdown(
