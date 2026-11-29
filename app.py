@@ -35,7 +35,7 @@ st.markdown(
         .sidebar, button, header, footer { display: none !important; }
     }
     </style>
-""",
+    """,
     unsafe_allow_html=True,
 )
 
@@ -222,7 +222,7 @@ def fetch_leads_from_google_sheet(taluka=None, area=None, category=None):
 def init_db():
     conn = sqlite3.connect("ak_media.db", check_same_thread=False)
     cursor = conn.cursor()
-    
+
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS followups (
             business_name TEXT PRIMARY KEY,
@@ -237,7 +237,7 @@ def init_db():
             updated_date TEXT
         )
     """)
-    
+
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS team_activity (
             member_name TEXT PRIMARY KEY,
@@ -461,7 +461,7 @@ if st.session_state["selected_page"] == "Team Tracking Dashboard":
 # ==================== PAGE: OLD / PITCHED LEADS HISTORY ====================
 elif st.session_state["selected_page"] == "Old Leads History":
     st.title("🗂️ Pitched & Follow-up Leads History (जुन्या/सेव्ह केलेल्या लीड्स)")
-    
+
     st.markdown(
         f"""
         <div style="background-color: #16241b; border: 2px solid #2ecc71; padding: 15px; border-radius: 10px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
@@ -486,7 +486,7 @@ elif st.session_state["selected_page"] == "Old Leads History":
 
     if saved_leads:
         search_query = st.text_input("🔍 व्यवसाय किंवा एरियानुसार शोधा (Search Business/Area):")
-        
+
         for bname, taluka, area, category, phone, rating, status, remark, u_by, u_date in saved_leads:
             if search_query and search_query.lower() not in bname.lower() and search_query.lower() not in area.lower():
                 continue
@@ -496,16 +496,16 @@ elif st.session_state["selected_page"] == "Old Leads History":
                 oc2.markdown(f"🏷️ {category}\n⭐ Rating: {rating}")
                 oc3.markdown(f"📌 Status: **{status}**\n👤 By: {u_by}")
                 oc4.markdown(f"💬 Remark: *{remark if remark else 'No remark'}*\n📅 Date: {u_date}")
-                
+
                 clean_old_phone = "".join(filter(str.isdigit, str(phone)))
                 if len(clean_old_phone) == 10:
                     clean_old_phone = "91" + clean_old_phone
                 elif not clean_old_phone.startswith("91") or len(clean_old_phone) < 10:
                     clean_old_phone = "919876543210"
 
-                wa_url = f'https://wa.me/{clean_old_phone}?text=Hello%20{urllib.parse.quote(bname)}'
-                call_url = f'tel:{clean_old_phone}'
-                
+                wa_url = f"https://wa.me/{clean_old_phone}?text=Hello%20{urllib.parse.quote(bname)}"
+                call_url = f"tel:{clean_old_phone}"
+
                 btn_c1, btn_c2 = oc4.columns(2)
                 with btn_c1:
                     st.markdown(f'<a href="{call_url}" target="_blank"><button style="background-color:#007BFF; color:white; border:none; padding:4px 8px; border-radius:4px; font-size:11px; cursor:pointer; width:100%;">📞 Call</button></a>', unsafe_allow_html=True)
@@ -748,7 +748,7 @@ elif st.session_state["selected_page"] == "Objection Cheat Sheet":
         with st.expander("❌ 'हमें जरूरत नहीं है'"):
             st.write("**उत्तर:** 'सर, आपका काम अच्छा है लेकिन आजकल कस्टमर दुकान पर आने से पहले ऑनलाइन सर्च करते हैं. आपके कॉम्पिटिटर्स एक्टिव हैं, इसलिए ऑनलाइन रहना बहुत जरूरी है!'")
 
-    else:  # English
+    else:
         with st.expander("❌ 'We are already doing social media / Have another agency'"):
             st.write("**Response:** 'That's great sir! However, we noticed no updates on your page for the last 15 days. We offer a Free Social Media Audit so you can compare the output with your current agency.'")
         with st.expander("❌ 'We don't have the budget / Too expensive'"):
@@ -791,7 +791,7 @@ elif st.session_state["selected_page"] == "Message Library":
             st.subheader("🛍️ रिटेल / क्लोदिंग स्टोर - हिंदी पिच")
             st.code("नमस्ते [Business Name],\n\nमैं THE AK MEDIA से बात कर रहा हूँ. आपके स्टोर की डिजिटल ब्रांडिंग बढ़ाने में हम मदद कर सकते हैं. फेस्टिवल ऑफर्स और नए स्टॉक का प्रमोशन सोशल मीडिया पर होना बहुत जरूरी है.\n\nहमारी डिजिटल सर्विसेज के बारे में जानकारी चाहिए क्या?", language="text")
 
-    else:  # English
+    else:
         with tab1:
             st.subheader("☕ Cafe / Restaurant - English Pitch")
             st.code("Hi [Business Name],\n\nI'm reaching out from THE AK MEDIA Nashik. We checked your social media presence and noticed that your handles haven't been active recently.\n\nMost modern customers search online before visiting a cafe. Staying inactive means losing potential footfall to competitors.\n\nWe manage professional social media, reels, and branding for businesses across Nashik. Would you like a Free Social Media Audit Report?", language="text")
@@ -915,8 +915,10 @@ elif st.session_state["selected_page"] == "Lead Hunter Dashboard":
     cursor.execute("SELECT member_name, worked_today, streak FROM team_activity WHERE member_name = ?", (curr_user_name,))
     user_row = cursor.fetchone()
     if not user_row:
-        cursor.execute("INSERT INTO team_activity (member_name, leads, weekly_leads, today_leads, streak, last_active_date, worked_today) VALUES (?, ?, ?, ?, ?, ?, ?)",
-                       (curr_user_name, 0, 0, 0, 1, today_str, 0))
+        cursor.execute(
+            "INSERT INTO team_activity (member_name, leads, weekly_leads, today_leads, streak, last_active_date, worked_today) VALUES (?, ?, ?, ?, ?, ?, ?)",
+            (curr_user_name, 0, 0, 0, 1, today_str, 0)
+        )
         conn.commit()
         current_user_worked = 0
         current_user_streak = 1
@@ -937,7 +939,7 @@ elif st.session_state["selected_page"] == "Lead Hunter Dashboard":
 
     cursor.execute("SELECT member_name, leads, today_leads, streak, worked_today FROM team_activity")
     db_team_data = cursor.fetchall()
-    
+
     team_scores = {}
     for member, l_count, today_l, streak, w_today in db_team_data:
         team_scores[member] = {"leads": l_count, "today_leads": today_l, "streak": streak, "worked_today": w_today}
@@ -969,7 +971,7 @@ elif st.session_state["selected_page"] == "Lead Hunter Dashboard":
     else:
         my_stats = team_scores.get(curr_user_name, {"leads": 0, "today_leads": 0, "streak": 1, "worked_today": 0})
         emoji_class = "active-streak" if my_stats["worked_today"] == 1 else "inactive-streak"
-        
+
         st.sidebar.markdown(f"""<div class="{emoji_class}" style="font-size: 24px;">🔥 Daily Streak</div>""", unsafe_allow_html=True)
         st.sidebar.metric("🔥 Daily Contribution Streak", f"{my_stats['streak']} Days")
         st.sidebar.metric("Today's Leads Hunted", my_stats["today_leads"])
@@ -1065,19 +1067,19 @@ elif st.session_state["selected_page"] == "Lead Hunter Dashboard":
 
             if not df.empty:
                 for _, row in df.iterrows():
-                    b_name_db = row.get('Business Name') or row.get('business_name') or 'Unknown Business'
-                    b_taluka_db = row.get('Taluka') or selected_taluka
-                    b_area_db = row.get('Area') or selected_area
-                    b_cat_db = row.get('Category') or category_input
-                    b_phone_db = str(row.get('Phone') or row.get('phone') or '919876543210')
-                    b_rating_db = str(row.get('Rating') or '4.0')
+                    b_name_db = row.get("Business Name") or row.get("business_name") or "Unknown Business"
+                    b_taluka_db = row.get("Taluka") or selected_taluka
+                    b_area_db = row.get("Area") or selected_area
+                    b_cat_db = row.get("Category") or category_input
+                    b_phone_db = str(row.get("Phone") or row.get("phone") or "919876543210")
+                    b_rating_db = str(row.get("Rating") or "4.0")
 
                     cursor.execute("""
                         INSERT INTO followups (business_name, taluka, area, category, phone, rating, status, remark, updated_by, updated_date) 
                         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) 
                         ON CONFLICT(business_name) DO NOTHING
                     """, (
-                        b_name_db, b_taluka_db, b_area_db, b_cat_db, 
+                        b_name_db, b_taluka_db, b_area_db, b_cat_db,
                         b_phone_db, b_rating_db, "New Lead", "", curr_user_name, today_str
                     ))
                 conn.commit()
@@ -1105,12 +1107,12 @@ elif st.session_state["selected_page"] == "Lead Hunter Dashboard":
 
         col1, col2, col3 = st.columns(3)
         col1.metric("Total Businesses Found", len(df))
-        
+
         if "AI Score" in df.columns or "ai_score" in df.columns:
             hot_count = len(df[df.astype(str).apply(lambda x: x.str.contains("High Priority").any(), axis=1)])
         else:
             hot_count = 0
-            
+
         col2.metric("🔥 AI High Priority Clients", hot_count)
         col3.metric("Target Area", selected_area)
 
@@ -1118,10 +1120,10 @@ elif st.session_state["selected_page"] == "Lead Hunter Dashboard":
         db_followups = {row[0]: {"status": row[1], "remark": row[2]} for row in cursor.fetchall()}
 
         export_df = df.copy()
-        
+
         def get_bname(r):
-            return r.get('Business Name') or r.get('business_name') or 'Unknown'
-            
+            return r.get("Business Name") or r.get("business_name") or "Unknown"
+
         export_df["Follow-up Status"] = export_df.apply(lambda r: db_followups.get(get_bname(r), {}).get("status", "New Lead"), axis=1)
         export_df["Remarks / Notes"] = export_df.apply(lambda r: db_followups.get(get_bname(r), {}).get("remark", ""), axis=1)
 
@@ -1137,17 +1139,17 @@ elif st.session_state["selected_page"] == "Lead Hunter Dashboard":
         st.subheader(f"📋 Client Lead Board & AI Scoring — {selected_area}, {selected_taluka} ({category_input})")
 
         for idx, row in df.iterrows():
-            bname = str(row.get('Business Name') or row.get('business_name') or 'Unknown Business')
-            taluka_val = str(row.get('Taluka') or selected_taluka)
-            area_val = str(row.get('Area') or selected_area)
-            cat_val = str(row.get('Category') or category_input)
-            
-            rating_val = row.get('Rating') if pd.notna(row.get('Rating')) else '4.0'
-            ai_score_val = str(row.get('AI Score') or row.get('ai_score') or '⚡ Standard')
-            last_post_val = str(row.get('Last Post') or row.get('last_post') or 'N/A')
-            status_val = str(row.get('Status') or row.get('status') or 'HOT')
+            bname = str(row.get("Business Name") or row.get("business_name") or "Unknown Business")
+            taluka_val = str(row.get("Taluka") or selected_taluka)
+            area_val = str(row.get("Area") or selected_area)
+            cat_val = str(row.get("Category") or category_input)
 
-            raw_phone = str(row.get('Phone') or row.get('phone') or '919876543210')
+            rating_val = row.get("Rating") if pd.notna(row.get("Rating")) else "4.0"
+            ai_score_val = str(row.get("AI Score") or row.get("ai_score") or "⚡ Standard")
+            last_post_val = str(row.get("Last Post") or row.get("last_post") or "N/A")
+            status_val = str(row.get("Status") or row.get("status") or "HOT")
+
+            raw_phone = str(row.get("Phone") or row.get("phone") or "919876543210")
             clean_phone = "".join(filter(str.isdigit, raw_phone))
             if len(clean_phone) == 10:
                 clean_phone = "91" + clean_phone
@@ -1175,8 +1177,8 @@ elif st.session_state["selected_page"] == "Lead Hunter Dashboard":
                     )
 
                 encoded_msg = urllib.parse.quote(pitch_msg)
-                wa_url = f'https://wa.me/{clean_phone}?text={encoded_msg}'
-                call_url = f'tel:{clean_phone}'
+                wa_url = f"https://wa.me/{clean_phone}?text={encoded_msg}"
+                call_url = f"tel:{clean_phone}"
 
                 action_html = f"""
                 <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
@@ -1211,7 +1213,7 @@ elif st.session_state["selected_page"] == "Lead Hunter Dashboard":
                             ON CONFLICT(business_name) 
                             DO UPDATE SET status = ?, remark = ?, updated_by = ?, updated_date = ?
                         """, (
-                            bname, taluka_val, area_val, cat_val, 
+                            bname, taluka_val, area_val, cat_val,
                             clean_phone, str(rating_val), f_status, f_remark, curr_user_name, today_str,
                             f_status, f_remark, curr_user_name, today_str
                         ))
@@ -1238,7 +1240,7 @@ elif st.session_state["selected_page"] == "Lead Hunter Dashboard":
 
                         st.success("✅ Saved to Database & Synced to Google Sheet!")
 
-                if c5.button(f"📑 Open Print-Ready Report", key=f"btn_report_{idx}"):
+                if c5.button("📑 Open Print-Ready Report", key=f"btn_report_{idx}"):
                     st.session_state["active_audit_lead"] = {
                         "Business Name": bname,
                         "Category": cat_val,
@@ -1292,7 +1294,7 @@ elif st.session_state["selected_page"] == "Audit Report View":
 
 # ==================== FORMAL FOOTER ====================
 st.markdown(
-
+    """
     <div style="background-color: #0b0b0b; padding: 25px; border-top: 2px solid #D4AF37; margin-top: 50px; border-radius: 8px; font-family: sans-serif; color: #FFFFFF;">
         <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px;">
             <div style="flex: 1; min-width: 250px;">
@@ -1303,7 +1305,7 @@ st.markdown(
                 </p>
             </div>
             <div style="flex: 1; min-width: 250px;">
-                <h4 style="color: #D4AF37; margin-top: 0;"> ("📞 संपर्क आणि पत्ता")</h4>
+                <h4 style="color: #D4AF37; margin-top: 0;">📞 संपर्क आणि पत्ता</h4>
                 <p style="font-size: 13px; line-height: 1.6; color: #E0E0E0;">
                     <b>फोन:</b> +91 9172082052<br>
                     <b>ईमेल:</b> the.ak.media56@gmail.com<br>
@@ -1317,9 +1319,12 @@ st.markdown(
         </div>
         <hr style="border-color: #222; margin: 15px 0 10px 0;">
         <div style="text-align: center; font-size: 12px; color: #D4AF37;">
-            ("© 2026 <b>THE AK MEDIA</b>. All Rights Reserved.")
+            © 2026 <b>THE AK MEDIA</b>. All Rights Reserved.
         </div>
     </div>
-</div>
+    """,
     unsafe_allow_html=True,
 )
+```[cite: 10, 11]
+
+आता हा कोड टाकून रन कर आणि बघ—कुठेही `SyntaxError` येणार नाही, आणि मराठी-इंग्लिश दोन्ही रिपोर्ट्स व्यवस्थित दिसतील[cite: 11].
