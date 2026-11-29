@@ -39,159 +39,164 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# ==================== AUDIT REPORT HTML GENERATOR (EN / MR) ====================
-def generate_audit_html(business: dict, lang: str = "en") -> str:
-    lang = (lang or "en").strip().lower()
-    if lang not in ("en", "mr"):
-        lang = "en"
-
-    name = business.get("Business Name") or business.get("name") or "N/A"
-    category = business.get("Category") or business.get("category") or "N/A"
-    area = business.get("Area") or ""
-    taluka = business.get("Taluka") or "Nashik"
-    district = business.get("District") or "Nashik"
-    location = business.get("location") or ", ".join([p for p in [area, taluka, f"{district} District"] if p])
-    phone = business.get("Phone") or business.get("phone") or "N/A"
-    rating = business.get("Rating") if business.get("Rating") not in (None, "") else (business.get("rating") or "4.0")
-    priority = business.get("AI Score") or business.get("priority_status") or "Standard"
-    audit_date = business.get("audit_date") or str(datetime.date.today())
-
-    footer_en = """
-    <div style="margin-top: 32px; border-top: 2px dashed #ccc; padding-top: 16px; display: flex; justify-content: space-between; font-size: 12.5px; color: #444;">
-      <div>
-        <b>Office Address:</b><br>
-        The AK Media, Near Guru Cake, In Front of Vitthal Rukmini Dental Clinic,<br>
-        Dhawkhar Nagar, Chandwad, Nashik - 423101
-      </div>
-      <div style="text-align: right;">
-        <b>Contact &amp; Support:</b><br>
-        Phone: +91 9172082052<br>
-        Email: the.ak.media56@gmail.com
-      </div>
-    </div>
-    """
-
-    footer_mr = """
-    <div style="margin-top: 32px; border-top: 2px dashed #ccc; padding-top: 16px; display: flex; justify-content: space-between; font-size: 12.5px; color: #444;">
-      <div>
-        <b>कार्यालयाचा पत्ता:</b><br>
-        The AK Media, Near Guru Cake, In Front of Vitthal Rukmini Dental Clinic,<br>
-        Dhawkhar Nagar, Chandwad, Nashik - 423101
-      </div>
-      <div style="text-align: right;">
-        <b>संपर्क व सहाय्य:</b><br>
-        फोन: +91 9172082052<br>
-        ईमेल: the.ak.media56@gmail.com
-      </div>
-    </div>
-    """
+# ==================== AUDIT REPORT HTML GENERATOR (EN & MR WITH HEADER) ====================
+def build_audit_report_html(lead: dict, lang: str = "en") -> str:
+    b_name = lead.get("Business Name", "N/A")
+    b_cat = lead.get("Category", "N/A")
+    b_area = lead.get("Area", "N/A")
+    b_taluka = lead.get("Taluka", "N/A")
+    b_district = lead.get("District", "Nashik")
+    b_phone = lead.get("Phone", "N/A")
+    b_rating = lead.get("Rating", "4.0")
+    b_ai = lead.get("AI Score", "Standard")
+    b_date = str(datetime.date.today())
 
     if lang == "mr":
         return f"""
-        <div style="background-color: white; color: #1f1f1f; padding: 40px; border-radius: 10px; font-family: 'Noto Sans Devanagari', Mangal, Arial, sans-serif; border: 2px solid #D4AF37; max-width: 800px; margin: auto;">
-          <div style="text-align: center; border-bottom: 2px solid #D4AF37; padding-bottom: 14px; margin-bottom: 22px;">
-            <h2 style="color: #0b0b0b; margin: 0; font-size: 26px; letter-spacing: 1px;">THE AK MEDIA</h2>
-            <div style="color: #b88b1e; font-size: 13px; font-weight: bold; margin-top: 4px; letter-spacing: 0.6px;">
-              Building Businesses | Building Brands
+        <div style="background-color: white; color: black; padding: 40px; border-radius: 10px; font-family: 'Noto Sans Devanagari', Mangal, 'Helvetica', sans-serif; border: 2px solid #D4AF37; max-width: 800px; margin: auto;">
+            <div style="text-align: center; border-bottom: 2px solid #D4AF37; padding-bottom: 15px; margin-bottom: 25px;">
+                <h2 style="color: #0b0b0b; margin: 0; font-size: 26px; letter-spacing: 1.5px;">THE AK MEDIA</h2>
+                <p style="color: #b88b1e; margin: 4px 0 0 0; font-size: 13px; font-weight: bold;">Building Businesses | Building Brands</p>
+                <p style="color: #666; font-size: 12px; margin: 6px 0 0 0; text-transform: uppercase; letter-spacing: 1.2px;">हॉट क्लायंट हंटर सिस्टीमद्वारे तयार केलेला ऑडिट अहवाल</p>
             </div>
-            <p style="color: #555; font-size: 12px; margin: 6px 0 0 0;">
-              डिजिटल उपस्थिती आणि व्यवसाय वाढ ऑडिट अहवाल
+            
+            <h3 style="color: #111; border-bottom: 1px solid #ddd; padding-bottom: 8px;">व्यवसायाची माहिती</h3>
+            <table style="width: 100%; font-size: 14px; margin-bottom: 20px;">
+                <tr>
+                    <td style="padding: 6px 0;"><b>व्यवसायाचे नाव:</b></td>
+                    <td>{b_name}</td>
+                </tr>
+                <tr>
+                    <td style="padding: 6px 0;"><b>कॅटेगरी (Category):</b></td>
+                    <td>{b_cat}</td>
+                </tr>
+                <tr>
+                    <td style="padding: 6px 0;"><b>ठिकाण / परिसर:</b></td>
+                    <td>{b_area}, {b_taluka}, नाशिक - {b_district}</td>
+                </tr>
+                <tr>
+                    <td style="padding: 6px 0;"><b>संपर्क क्रमांक:</b></td>
+                    <td>+91 {b_phone}</td>
+                </tr>
+                <tr>
+                    <td style="padding: 6px 0;"><b>गूगल रेटिंग:</b></td>
+                    <td>⭐ {b_rating} / 5.0</td>
+                </tr>
+                <tr>
+                    <td style="padding: 6px 0;"><b>AI प्राधान्य स्थिती:</b></td>
+                    <td><b>{b_ai}</b></td>
+                </tr>
+                <tr>
+                    <td style="padding: 6px 0;"><b>ऑडिट तारीख:</b></td>
+                    <td>{b_date}</td>
+                </tr>
+            </table>
+
+            <h3 style="color: #111; border-bottom: 1px solid #ddd; padding-bottom: 8px;">१. थोडक्यात निष्कर्ष आणि निरीक्षणे</h3>
+            <p style="font-size: 14px; line-height: 1.6; color: #333;">
+                आमच्या डिजिटल तपासणी प्रणालीने <b>{b_name}</b> च्या ऑनलाइन उपस्थितीचे स्थानिक सर्च आणि सोशल माध्यमांवर विश्लेषण केले. तुमचे ग्राहक रेटिंग ({b_rating}/5.0) चांगल्या सेवेचे दर्शक असले, तरी तुमची सोशल मीडिया खाती गेल्या १५ दिवसांहून अधिक काळ निष्क्रिय आहेत. आजच्या डिजिटल काळात {b_taluka} मधील ग्राहक भेट देण्यापूर्वी किंवा खरेदी करण्यापूर्वी सक्रिय बिझनेस प्रोफाइल शोधतात.
             </p>
-          </div>
 
-          <h3 style="color: #0b0b0b; border-bottom: 1px solid #ddd; padding-bottom: 6px; font-size: 16px;">
-            व्यवसायाची माहिती (Business Profile)
-          </h3>
-          <table style="width: 100%; font-size: 14px; margin-bottom: 20px; border-collapse: collapse;">
-            <tr><td style="padding: 6px 0; width: 38%;"><b>व्यवसायाचे नाव:</b></td><td>{name}</td></tr>
-            <tr><td style="padding: 6px 0;"><b>श्रेणी (Category):</b></td><td>{category}</td></tr>
-            <tr><td style="padding: 6px 0;"><b>ठिकाण / परिसर:</b></td><td>{location}</td></tr>
-            <tr><td style="padding: 6px 0;"><b>संपर्क क्रमांक:</b></td><td>{phone}</td></tr>
-            <tr><td style="padding: 6px 0;"><b>गूगल रेटिंग:</b></td><td>⭐ {rating} / 5.0</td></tr>
-            <tr><td style="padding: 6px 0;"><b>वाढीची संधी:</b></td><td><b>{priority}</b></td></tr>
-            <tr><td style="padding: 6px 0;"><b>ऑडिट तारीख:</b></td><td>{audit_date}</td></tr>
-          </table>
+            <h3 style="color: #111; border-bottom: 1px solid #ddd; padding-bottom: 8px;">२. आढळलेल्या वाढीतील त्रुटी</h3>
+            <ul style="font-size: 14px; line-height: 1.6; color: #333;">
+                <li>डिजिटल कंटेंट पोस्टिंग कमी असल्यामुळे ब्रँडची आठवण कमी होते.</li>
+                <li>परिसरातील सक्रिय प्रतिस्पर्धी सोशल माध्यमांवर सक्रिय राहून स्थानिक ग्राहकांचे लक्ष खेचून घेत आहेत.</li>
+                <li>स्थानिक जिओ-टार्गेटेड व्हिडिओ मार्केटिंग (Reels/Shorts) ची वापरण्याजोगी संधी अजूनही बाकी आहे.</li>
+            </ul>
 
-          <h3 style="color: #0b0b0b; border-bottom: 1px solid #ddd; padding-bottom: 6px; font-size: 16px;">
-            १. थोडक्यात निष्कर्ष (Executive Summary)
-          </h3>
-          <p style="font-size: 14px; line-height: 1.65; color: #2b2b2b;">
-            <b>{name}</b> साठी केलेल्या ऑडिटनुसार तुमचे गूगल रेटिंग ({rating}/5.0) चांगले आहे, यावरून ग्राहकांचा विश्वास दिसून येतो. मात्र सिस्टीम तपासणीत सोशल मीडियावर १५ दिवसांपेक्षा अधिक काळ निष्क्रियता आणि परिसरातील सक्रिय प्रतिस्पर्ध्यांच्या तुलनेत तफावत दिसून येते. चांदवड आणि नाशिक परिसरातील अनेक व्यवसाय अनियमित पोस्ट करतात किंवा केवळ पोस्ट करण्यापुरते काम करतात; योग्य विक्री-केंद्रित नियोजन नसल्यामुळे अनेक पेजेसवरून प्रत्यक्ष सेल्स मिळत नाही.
-          </p>
+            <h3 style="color: #111; border-bottom: 1px solid #ddd; padding-bottom: 8px;">३. THE AK MEDIA कडून शिफारस केलेले उपाय</h3>
+            <ul style="font-size: 14px; line-height: 1.6; color: #333;">
+                <li><b>संपूर्ण सोशल मीडिया व्यवस्थापन:</b> नियमित, आकर्षक फीड आणि स्टोरी व्यवस्थापन.</li>
+                <li><b>उच्च परिणामकारक रील्स आणि ब्रँडिंग:</b> नाशिकमधील प्रेक्षकांसाठी तयार केलेले प्रोफेशनल ग्राफिक डिझाइन आणि व्हिडिओ कॅम्पेन.</li>
+                <li><b>रेप्युटेशन आणि लीड जनरेशन:</b> नियमित स्थानिक ग्राहक मिळवण्यासाठी ऑटोमेटेड फनेल सिस्टीम.</li>
+            </ul>
 
-          <h3 style="color: #0b0b0b; border-bottom: 1px solid #ddd; padding-bottom: 6px; font-size: 16px;">
-            २. व्यवसायाच्या वाढीतील प्रमुख अडथळे (Identified Growth Gaps)
-          </h3>
-          <ul style="font-size: 14px; line-height: 1.7; color: #2b2b2b;">
-            <li>सोशल मीडियावर सातत्य नसल्यामुळे आजूबाजूच्या ग्राहकांच्या लक्षात व्यवसाय कायम राहत नाही.</li>
-            <li>सक्रिय असलेले प्रतिस्पर्धी स्थानिक ग्राहकांचे लक्ष आणि चौकशी पटकन खेचून घेतात.</li>
-            <li>फक्त औपचारिकता म्हणून पोस्ट टाकल्याने व्ह्यूज मिळाले तरी प्रत्यक्ष विक्रीत (Sales) रूपांतर होत नाही.</li>
-            <li>स्थानिक ग्राहकांपर्यंत पोहोचण्यासाठी रील्स आणि लहान व्हिडिओंचा प्रभावी वापर कमी पडतो.</li>
-          </ul>
-
-          <h3 style="color: #0b0b0b; border-bottom: 1px solid #ddd; padding-bottom: 6px; font-size: 16px;">
-            ३. THE AK MEDIA तुमच्या व्यवसायाला कशी साथ देते
-          </h3>
-          <ul style="font-size: 14px; line-height: 1.7; color: #2b2b2b;">
-            <li><b>सेल्सवर लक्ष केंद्रित सोशल मीडिया व्यवस्थापन:</b> केवळ पोस्ट न करता, तुमच्या सोशल मीडिया पेजेसवरून ग्राहक चौकशी आणि सेल्स कसा येईल यावर आम्ही प्रत्यक्ष काम करतो.</li>
-            <li><b>अनुभवी टीम आणि A1 दर्जाचे काम:</b> डिजिटल मार्केटिंगमधील अनुभवी टीममार्फत सर्वसामान्य व्यावसायिकांनाही प्रीमियम आणि उच्च दर्जाचे (A1 Quality) काम आम्ही देतो.</li>
-            <li><b>प्रभावी रील्स आणि ब्रँडिंग:</b> व्यवसाय आणि ब्रँड दोन्ही मजबूत होतील अशा दर्जेदार व्हिडिओ आणि डिझाइन्सवर भर दिला जातो.</li>
-          </ul>
-          {footer_mr}
+            <div style="margin-top: 40px; border-top: 2px dashed #ccc; padding-top: 20px; display: flex; justify-content: space-between; font-size: 13px; color: #555;">
+                <div>
+                    <b>कार्यालयाचा पत्ता:</b><br>
+                    The AK Media, Near Guru Cake, In Front of Vitthal Rukmini Dental Clinic,<br>
+                    Dhawkhar Nagar, Chandwad, Nashik - 423101
+                </div>
+                <div style="text-align: right;">
+                    <b>संपर्क आणि सहाय्य:</b><br>
+                    Phone: +91 9172082052<br>
+                    Email: the.ak.media56@gmail.com
+                </div>
+            </div>
         </div>
         """
 
     return f"""
-    <div style="background-color: white; color: #1f1f1f; padding: 40px; border-radius: 10px; font-family: Arial, Helvetica, sans-serif; border: 2px solid #D4AF37; max-width: 800px; margin: auto;">
-      <div style="text-align: center; border-bottom: 2px solid #D4AF37; padding-bottom: 14px; margin-bottom: 22px;">
-        <h2 style="color: #0b0b0b; margin: 0; font-size: 26px; letter-spacing: 1.5px;">THE AK MEDIA</h2>
-        <div style="color: #b88b1e; font-size: 13px; font-weight: bold; margin-top: 4px; letter-spacing: 0.8px;">
-          Building Businesses | Building Brands
+    <div style="background-color: white; color: black; padding: 40px; border-radius: 10px; font-family: 'Helvetica', sans-serif; border: 2px solid #D4AF37; max-width: 800px; margin: auto;">
+        <div style="text-align: center; border-bottom: 2px solid #D4AF37; padding-bottom: 15px; margin-bottom: 25px;">
+            <h2 style="color: #0b0b0b; margin: 0; font-size: 26px; letter-spacing: 1.5px;">THE AK MEDIA</h2>
+            <p style="color: #b88b1e; margin: 4px 0 0 0; font-size: 13px; font-weight: bold;">Building Businesses | Building Brands</p>
+            <p style="color: #666; font-size: 12px; margin: 5px 0 0 0; text-transform: uppercase; letter-spacing: 1.5px;">GENERATED BY HOT CLIENT HUNTER SYSTEM</p>
         </div>
-        <p style="color: #555; font-size: 11px; margin: 6px 0 0 0; text-transform: uppercase; letter-spacing: 1.2px;">
-          DIGITAL PRESENCE &amp; GROWTH AUDIT REPORT
+        
+        <h3 style="color: #111; border-bottom: 1px solid #ddd; padding-bottom: 8px;">Business Profile</h3>
+        <table style="width: 100%; font-size: 14px; margin-bottom: 20px;">
+            <tr>
+                <td style="padding: 6px 0;"><b>Business Name:</b></td>
+                <td>{b_name}</td>
+            </tr>
+            <tr>
+                <td style="padding: 6px 0;"><b>Category:</b></td>
+                <td>{b_cat}</td>
+            </tr>
+            <tr>
+                <td style="padding: 6px 0;"><b>Location / Area:</b></td>
+                <td>{b_area}, {b_taluka}, Nashik - {b_district}</td>
+            </tr>
+            <tr>
+                <td style="padding: 6px 0;"><b>Contact Phone:</b></td>
+                <td>+91 {b_phone}</td>
+            </tr>
+            <tr>
+                <td style="padding: 6px 0;"><b>Google Rating:</b></td>
+                <td>⭐ {b_rating} / 5.0</td>
+            </tr>
+            <tr>
+                <td style="padding: 6px 0;"><b>AI Priority Status:</b></td>
+                <td><b>{b_ai}</b></td>
+            </tr>
+            <tr>
+                <td style="padding: 6px 0;"><b>Audit Date:</b></td>
+                <td>{b_date}</td>
+            </tr>
+        </table>
+
+        <h3 style="color: #111; border-bottom: 1px solid #ddd; padding-bottom: 8px;">1. Executive Summary & Findings</h3>
+        <p style="font-size: 14px; line-height: 1.6; color: #333;">
+            Our advanced digital scanning system analyzed <b>{b_name}</b>'s online presence across local search engines and social platforms. While your customer feedback rating ({b_rating}/5.0) reflects great service quality, your social media handles have been inactive for over 15 days. In today's digital ecosystem, modern consumers in {b_taluka} actively search for active business profiles before visiting or purchasing.
         </p>
-      </div>
 
-      <h3 style="color: #0b0b0b; border-bottom: 1px solid #ddd; padding-bottom: 6px; font-size: 16px;">
-        Business Profile
-      </h3>
-      <table style="width: 100%; font-size: 14px; margin-bottom: 20px; border-collapse: collapse;">
-        <tr><td style="padding: 6px 0; width: 35%;"><b>Business Name:</b></td><td>{name}</td></tr>
-        <tr><td style="padding: 6px 0;"><b>Category:</b></td><td>{category}</td></tr>
-        <tr><td style="padding: 6px 0;"><b>Location / Area:</b></td><td>{location}</td></tr>
-        <tr><td style="padding: 6px 0;"><b>Contact Phone:</b></td><td>{phone}</td></tr>
-        <tr><td style="padding: 6px 0;"><b>Google Rating:</b></td><td>⭐ {rating} / 5.0</td></tr>
-        <tr><td style="padding: 6px 0;"><b>Growth Opportunity:</b></td><td><b>{priority}</b></td></tr>
-        <tr><td style="padding: 6px 0;"><b>Audit Date:</b></td><td>{audit_date}</td></tr>
-      </table>
+        <h3 style="color: #111; border-bottom: 1px solid #ddd; padding-bottom: 8px;">2. Identified Growth Gaps</h3>
+        <ul style="font-size: 14px; line-height: 1.6; color: #333;">
+            <li>Low frequency of digital content posting leads to reduced brand recall.</li>
+            <li>Competitors within local region are leveraging active social channels to capture high-intent local customer traffic.</li>
+            <li>Untapped potential in localized geotargeted video marketing (Reels/Shorts).</li>
+        </ul>
 
-      <h3 style="color: #0b0b0b; border-bottom: 1px solid #ddd; padding-bottom: 6px; font-size: 16px;">
-        1. Executive Summary &amp; Findings
-      </h3>
-      <p style="font-size: 14px; line-height: 1.6; color: #2b2b2b;">
-        Based on our audit review for <b>{name}</b>, your customer rating ({rating}/5.0) shows strong trust among visitors. However, system findings indicate social media inactivity (15+ days) and gaps compared to active local competitors. In areas like Chandwad and Nashik, many local businesses post irregularly without a clear sales direction, resulting in weak visibility and minimal or no sales coming directly from their social pages.
-      </p>
+        <h3 style="color: #111; border-bottom: 1px solid #ddd; padding-bottom: 8px;">3. Recommended Growth Solutions by THE AK MEDIA</h3>
+        <ul style="font-size: 14px; line-height: 1.6; color: #333;">
+            <li><b>End-to-End Social Media Management:</b> Consistent, high-aesthetic feed and story management.</li>
+            <li><b>High-Converting Reels & Branding:</b> Professional graphic design and video campaigns tailored for Nashik audience.</li>
+            <li><b>Reputation & Lead Generation:</b> Automated funnel systems to attract recurring local clients.</li>
+        </ul>
 
-      <h3 style="color: #0b0b0b; border-bottom: 1px solid #ddd; padding-bottom: 6px; font-size: 16px;">
-        2. Identified Growth Gaps
-      </h3>
-      <ul style="font-size: 14px; line-height: 1.65; color: #2b2b2b;">
-        <li>Irregular or inactive posting reduces brand recall among nearby customers.</li>
-        <li>Active local competitors capture customer attention and enquiries first.</li>
-        <li>Posting just for the sake of posting without sales-focused messaging fails to convert views into business revenue.</li>
-        <li>Missed opportunity to reach local buyers through targeted short-form videos (Reels/Shorts).</li>
-      </ul>
-
-      <h3 style="color: #0b0b0b; border-bottom: 1px solid #ddd; padding-bottom: 6px; font-size: 16px;">
-        3. How THE AK MEDIA Helps You Grow
-      </h3>
-      <ul style="font-size: 14px; line-height: 1.65; color: #2b2b2b;">
-        <li><b>Sales-Driven Social Media Management:</b> Structured planning and execution focused on turning visibility into actual enquiries and sales—not just random posts.</li>
-        <li><b>Experienced Team &amp; A1 Quality Work:</b> Executed by experienced digital marketing professionals delivering high-quality work tailored for local business owners.</li>
-        <li><b>High-Impact Reels &amp; Brand Creatives:</b> Clean, result-oriented visuals and short videos designed to build trust and drive customer action.</li>
-      </ul>
-      {footer_en}
+        <div style="margin-top: 40px; border-top: 2px dashed #ccc; padding-top: 20px; display: flex; justify-content: space-between; font-size: 13px; color: #555;">
+            <div>
+                <b>Office Address:</b><br>
+                The AK Media, Near Guru Cake, In Front of Vitthal Rukmini Dental Clinic,<br>
+                Dhawkhar Nagar, Chandwad, Nashik - 423101
+            </div>
+            <div style="text-align: right;">
+                <b>Contact & Support:</b><br>
+                Phone: +91 9172082052<br>
+                Email: the.ak.media56@gmail.com
+            </div>
+        </div>
     </div>
     """
 
@@ -273,8 +278,6 @@ default_team = {
     "Somnath Pardhi": {"leads": 0, "weekly_leads": 0, "today_leads": 0, "streak": 1},
     "Samadhan Tidke": {"leads": 0, "weekly_leads": 0, "today_leads": 0, "streak": 1},
     "Santosh Gaikwad": {"leads": 0, "weekly_leads": 0, "today_leads": 0, "streak": 1},
-    "Akshay Jadhav": {"leads": 0, "weekly_leads": 0, "today_leads": 0, "streak": 0},
-    "Vaibhav Jadhav": {"leads": 0, "weekly_leads": 0, "today_leads": 0, "streak": 0},
 }
 
 for member, stats in default_team.items():
@@ -314,8 +317,8 @@ if "active_audit_lead" not in st.session_state:
     st.session_state["active_audit_lead"] = None
 if "generated_quotation" not in st.session_state:
     st.session_state["generated_quotation"] = None
-if "audit_lang" not in st.session_state:
-    st.session_state["audit_lang"] = "mr"
+if "audit_report_lang" not in st.session_state:
+    st.session_state["audit_report_lang"] = "English"
 
 # ==================== LOGIN SYSTEM ====================
 USERS_DB = {
@@ -343,16 +346,6 @@ USERS_DB = {
         "pass": "akmedia123",
         "role": "Sales Representative",
         "name": "Santosh Gaikwad",
-    },
-    "AJ123": {
-        "pass": "akmedia123",
-        "role": "Sales Representative",
-        "name": "Akshay Jadhav",
-    },
-    "VJ123": {
-        "pass": "akmedia123",
-        "role": "Sales Representative",
-        "name": "Vaibhav Jadhav",
     },
 }
 
@@ -1248,17 +1241,15 @@ elif st.session_state["selected_page"] == "Lead Hunter Dashboard":
                         st.success("✅ Saved to Database & Synced to Google Sheet!")
 
                 if c5.button(f"📑 Open Print-Ready Report", key=f"btn_report_{idx}"):
-                    st.session_state["audit_lang"] = "mr" if "Marathi" in pitch_language else "en"
                     st.session_state["active_audit_lead"] = {
                         "Business Name": bname,
                         "Category": cat_val,
                         "Area": area_val,
                         "Taluka": taluka_val,
                         "District": "Nashik",
-                        "Phone": f"+91 {clean_phone}" if not clean_phone.startswith("91") else f"+{clean_phone}",
+                        "Phone": clean_phone,
                         "Rating": rating_val,
-                        "AI Score": ai_score_val,
-                        "audit_date": str(datetime.date.today()),
+                        "AI Score": ai_score_val
                     }
                     st.session_state["selected_page"] = "Audit Report View"
                     st.rerun()
@@ -1283,19 +1274,19 @@ elif st.session_state["selected_page"] == "Audit Report View":
                 st.session_state["selected_page"] = "Lead Hunter Dashboard"
                 st.rerun()
         with top_a2:
-            lang_choice = st.radio(
-                "🌐 Report Language / रिपोर्ट भाषा",
-                options=["mr", "en"],
-                format_func=lambda x: "मराठी (Marathi)" if x == "mr" else "English",
-                index=0 if st.session_state.get("audit_lang", "mr") == "mr" else 1,
+            selected_audit_lang = st.radio(
+                "🌐 Audit Report Language / ऑडिट रिपोर्ट भाषा",
+                options=["English", "Marathi (मराठी)"],
+                index=0 if st.session_state.get("audit_report_lang", "English") == "English" else 1,
                 horizontal=True,
-                key="audit_lang_radio",
+                key="audit_lang_selector",
             )
-            st.session_state["audit_lang"] = lang_choice
+            st.session_state["audit_report_lang"] = selected_audit_lang
 
         st.markdown("---")
 
-        printable_report_html = generate_audit_html(lead, st.session_state["audit_lang"])
+        lang_code = "mr" if selected_audit_lang.startswith("Marathi") else "en"
+        printable_report_html = build_audit_report_html(lead, lang=lang_code)
 
         st.markdown(printable_report_html, unsafe_allow_html=True)
         st.markdown("<br>", unsafe_allow_html=True)
