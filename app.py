@@ -1258,6 +1258,8 @@ elif st.session_state["selected_page"] == "Lead Hunter Dashboard":
     else:
         st.info("👈 डाव्या बाजूला जिल्हा, तालुका, एरिया आणि कॅटेगरी निवडून **'Hunt District Leads Now'** बटणावर क्लिक करा!")
 
+import streamlit.components.v1 as components
+
 # ==================== PAGE 2: DEDICATED PRINT-READY AUDIT REPORT SCREEN ====================
 elif st.session_state["selected_page"] == "Audit Report View":
     if st.session_state["active_audit_lead"] is None:
@@ -1281,6 +1283,77 @@ elif st.session_state["selected_page"] == "Audit Report View":
                 horizontal=True,
                 key="audit_lang_selector",
             )
+            st.session_state["audit_report_lang"] = selected_audit_lang
+
+        st.markdown("---")
+
+        lang_code = "mr" if selected_audit_lang.startswith("Marathi") else "en"
+        printable_report_html = build_audit_report_html(lead, lang=lang_code)
+
+        # 1. Live Report Preview
+        st.markdown("### 👁️ Audit Report Preview")
+        st.markdown(printable_report_html, unsafe_allow_html=True)
+
+        st.markdown("<br>", unsafe_allow_html=True)
+
+        # 2. Direct Download / Print PDF Action Box Below Preview
+        safe_bname = "".join(c if c.isalnum() or c in (" ", "_", "-") else "_" for c in str(lead.get("Business Name", "Audit_Report"))).strip().replace(" ", "_")
+        file_prefix = f"{safe_bname}_{lang_code.upper()}_Audit_Report"
+
+        full_standalone_html = f"""<!DOCTYPE html>
+<html lang="{lang_code}">
+<head>
+<meta charset="UTF-8">
+<title>{file_prefix}</title>
+<style>
+  @media print {{
+    body {{ margin: 0; padding: 0; background: #fff; }}
+    .no-print {{ display: none !important; }}
+  }}
+</style>
+</head>
+<body style="background:#f5f5f5; padding:20px;">
+{printable_report_html}
+</body>
+</html>"""
+
+        dl_c1, dl_c2 = st.columns(2)
+        with dl_c1:
+            components.html(
+                f"""
+                <div style="text-align:center;">
+                    <button onclick="openPrintPdf()" style="
+                        background-color: #D4AF37;
+                        color: #000000;
+                        font-weight: bold;
+                        font-size: 15px;
+                        padding: 12px 20px;
+                        border: none;
+                        border-radius: 8px;
+                        cursor: pointer;
+                        width: 100%;
+                    ">📥 Download PDF Report</button>
+                </div>
+                <script>
+                function openPrintPdf() {{
+                    const win = window.open('', '_blank');
+                    win.document.write({repr(full_standalone_html)});
+                    win.document.close();
+                    win.focus();
+                    setTimeout(() => {{ win.print(); }}, 400);
+                }}
+                </script>
+                """,
+                height=65,
+            )
+
+        with dl_c2:
+            st.download_button(
+                label="📄 Download HTML File (Backup)",
+                data=full_standalone_html.encode("utf-8"),
+                file_name=f"{file_prefix}.html",
+                mime="text/html",
+            )           
             st.session_state["audit_report_lang"] = selected_audit_lang
 
         st.markdown("---")
